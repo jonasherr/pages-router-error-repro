@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
+const { i18n } = require('./next-i18next.config');
 
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
-  i18n: {
-    locales: ["en-US", "fr", "nl-NL", "nl-BE"],
-    defaultLocale: "en-US",
-  },
+  i18n,
 };
 
 export default nextConfig;

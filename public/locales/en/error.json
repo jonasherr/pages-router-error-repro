@@ -1,0 +1,16 @@
+{
+  "404": {
+    "title": "404",
+    "message": "Page not found",
+    "locale_label": "Current locale:"
+  },
+  "500": {
+    "title": "500",
+    "message": "An error occurred on server",
+    "locale_label": "Current locale:"
+  },
+  "generic": {
+    "server_error": "An error {{statusCode}} occurred on server",
+    "client_error": "An error occurred on client"
+  }
+}

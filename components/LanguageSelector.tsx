@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useTranslation } from 'next-i18next';
 
-const localeNames: Record<string, string> = {
-  "en-US": "English",
-  fr: "Français",
-  "nl-NL": "Nederlands (NL)",
-  "nl-BE": "Nederlands (BE)",
+const getLocaleNameKey = (locale: string): string => {
+  const mapping: Record<string, string> = {
+    'en': 'language_selector.english',
+    'fr': 'language_selector.french',
+    'nl': 'language_selector.dutch',
+  };
+  return mapping[locale] || locale;
 };
 
 export default function LanguageSelector() {
   const router = useRouter();
+  const { t } = useTranslation('common');
   const { locales, locale: currentLocale, pathname, query, asPath } = router;
 
   return (
@@ -33,7 +37,7 @@ export default function LanguageSelector() {
               d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
             />
           </svg>
-          {localeNames[currentLocale || "en-US"]}
+          {t(getLocaleNameKey(currentLocale || 'en'))}
           <svg
             className="h-4 w-4"
             fill="none"
@@ -63,7 +67,7 @@ export default function LanguageSelector() {
                     : "text-zinc-700 dark:text-zinc-300"
                 }`}
               >
-                {localeNames[locale]}
+                {t(getLocaleNameKey(locale))}
               </Link>
             ))}
           </div>

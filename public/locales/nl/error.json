@@ -1,0 +1,16 @@
+{
+  "404": {
+    "title": "404",
+    "message": "Pagina niet gevonden",
+    "locale_label": "Huidige taal:"
+  },
+  "500": {
+    "title": "500",
+    "message": "Er is een fout opgetreden op de server",
+    "locale_label": "Huidige taal:"
+  },
+  "generic": {
+    "server_error": "Er is een fout {{statusCode}} opgetreden op de server",
+    "client_error": "Er is een fout opgetreden aan de clientzijde"
+  }
+}

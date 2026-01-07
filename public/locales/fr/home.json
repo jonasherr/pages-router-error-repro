@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "Pour commencer, modifiez le fichier index.tsx.",
+    "description": "Vous cherchez un point de départ ou plus d'instructions ? Consultez",
+    "templates_link": "Modèles",
+    "learning_link": "Apprentissage",
+    "or": "ou le",
+    "center": "centre."
+  },
+  "cta": {
+    "deploy": "Déployer maintenant",
+    "docs": "Documentation"
+  },
+  "error_testing": {
+    "heading": "Raccourcis de test d'erreur",
+    "description": "Compilez l'application (`npm run build && npm start`) et utilisez ces liens pour prévisualiser les états d'erreur personnalisés.",
+    "trigger_500": "Déclencher une erreur 500",
+    "trigger_404": "Déclencher une erreur 404"
+  }
+}

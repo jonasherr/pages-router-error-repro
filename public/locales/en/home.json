@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "To get started, edit the index.tsx file.",
+    "description": "Looking for a starting point or more instructions? Head over to",
+    "templates_link": "Templates",
+    "learning_link": "Learning",
+    "or": "or the",
+    "center": "center."
+  },
+  "cta": {
+    "deploy": "Deploy Now",
+    "docs": "Documentation"
+  },
+  "error_testing": {
+    "heading": "Error testing shortcuts",
+    "description": "Build the app (`npm run build && npm start`) and use these links to preview custom error states.",
+    "trigger_500": "Trigger 500 Error",
+    "trigger_404": "Trigger 404 Error"
+  }
+}

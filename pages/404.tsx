@@ -1,31 +1,32 @@
 import type { GetStaticProps } from "next";
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-interface ErrorPageProps {
-  locale: string;
-}
+function ErrorPage() {
+  const { t, i18n } = useTranslation("error");
 
-function ErrorPage({ locale }: ErrorPageProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-black">
       <div className="text-center">
         <h1 className="text-6xl font-bold text-zinc-900 dark:text-zinc-50">
-          404
+          {t("404.title")}
         </h1>
         <p className="mt-4 text-xl text-zinc-600 dark:text-zinc-400">
-          Page not found
+          {t("404.message")}
         </p>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-500">
-          Current locale: <span className="font-mono font-semibold">{locale}</span>
+          {t("404.locale_label")}{" "}
+          <span className="font-mono font-semibold">{i18n.language}</span>
         </p>
       </div>
     </div>
   );
 }
 
-export const getStaticProps: GetStaticProps<ErrorPageProps> = async (context) => {
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
     props: {
-      locale: context.locale || "en-US",
+      ...(await serverSideTranslations(locale ?? "en", ["error", "common"])),
     },
   };
 };

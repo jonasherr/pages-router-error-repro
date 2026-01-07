@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "Om te beginnen, bewerk het index.tsx-bestand.",
+    "description": "Op zoek naar een startpunt of meer instructies? Ga naar",
+    "templates_link": "Sjablonen",
+    "learning_link": "Leren",
+    "or": "of het",
+    "center": "centrum."
+  },
+  "cta": {
+    "deploy": "Nu implementeren",
+    "docs": "Documentatie"
+  },
+  "error_testing": {
+    "heading": "Snelkoppelingen voor fouttests",
+    "description": "Bouw de app (`npm run build && npm start`) en gebruik deze links om aangepaste foutstaten te bekijken.",
+    "trigger_500": "500-fout activeren",
+    "trigger_404": "404-fout activeren"
+  }
+}

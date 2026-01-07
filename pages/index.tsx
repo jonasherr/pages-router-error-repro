@@ -1,6 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import type { GetStaticProps } from "next";
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
+  const { t } = useTranslation("home");
   return (
     <div
       className={`${geistSans.className} ${geistMono.className} flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black`}
@@ -28,24 +32,24 @@ export default function Home() {
         />
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the index.tsx file.
+            {t("hero.title")}
           </h1>
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+            {t("hero.description")}{" "}
             <a
               href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
               className="font-medium text-zinc-950 dark:text-zinc-50"
             >
-              Templates
+              {t("hero.templates_link")}
             </a>{" "}
-            or the{" "}
+            {t("hero.or")}{" "}
             <a
               href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
               className="font-medium text-zinc-950 dark:text-zinc-50"
             >
-              Learning
+              {t("hero.learning_link")}
             </a>{" "}
-            center.
+            {t("hero.center")}
           </p>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
@@ -62,7 +66,7 @@ export default function Home() {
               width={16}
               height={16}
             />
-            Deploy Now
+            {t("cta.deploy")}
           </a>
           <a
             className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
@@ -70,17 +74,16 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Documentation
+            {t("cta.docs")}
           </a>
         </div>
         <div className="mt-12 flex w-full flex-col gap-4 rounded-2xl border border-dashed border-zinc-200 p-6 dark:border-zinc-800">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-              Error testing shortcuts
+              {t("error_testing.heading")}
             </p>
             <p className="text-base text-zinc-700 dark:text-zinc-300">
-              Build the app (`npm run build && npm start`) and use these links
-              to preview custom error states.
+              {t("error_testing.description")}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -88,13 +91,13 @@ export default function Home() {
               href="/error-demo"
               className="flex h-12 flex-1 items-center justify-center rounded-full bg-black text-white transition hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
             >
-              Trigger 500 Error
+              {t("error_testing.trigger_500")}
             </Link>
             <Link
               href="/does-not-exist"
               className="flex h-12 flex-1 items-center justify-center rounded-full border border-zinc-300 text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-900"
             >
-              Trigger 404 Error
+              {t("error_testing.trigger_404")}
             </Link>
           </div>
         </div>
@@ -102,3 +105,11 @@ export default function Home() {
     </div>
   );
 }
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? "en", ["home", "common"])),
+    },
+  };
+};
